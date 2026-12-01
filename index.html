@@ -1,0 +1,1014 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>25 cartas de amor · Calendario de Adviento</title>
+    <style>
+      :root {
+        --bg: #fbf0ec;
+        --rose: #e9aeb9;
+        --dust: #c97b8c;
+        --deep: #8f4a5c;
+        --cream: #fff8ee;
+        --gold: #c9a24b;
+        --ink: #5a3a40;
+        --serif: "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+        --hand:
+          "Segoe Script", "Bradley Hand", "Snell Roundhand", "Brush Script MT",
+          "Comic Sans MS", cursive;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        min-height: 100vh;
+        font-family: var(--serif);
+        color: var(--ink);
+        padding: 0 16px 60px;
+        overflow-x: hidden;
+        background:
+          radial-gradient(ellipse at 20% 0, #fff 0, transparent 50%),
+          radial-gradient(ellipse at 90% 30%, #f6d5da 0, transparent 55%),
+          var(--bg);
+        background-attachment: fixed;
+      }
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        opacity: 0.5;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.8' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .4 0 0 0 0 .4 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+      }
+      #fx {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        overflow: hidden;
+        z-index: 1;
+      }
+      .p {
+        position: absolute;
+        top: -30px;
+        opacity: 0;
+        animation: fall linear forwards;
+      }
+      .p.up {
+        top: auto;
+        bottom: -30px;
+        animation-name: rise;
+      }
+      @keyframes fall {
+        10% {
+          opacity: 0.8;
+        }
+        to {
+          transform: translateY(110vh) translateX(40px) rotate(200deg);
+          opacity: 0;
+        }
+      }
+      @keyframes rise {
+        10% {
+          opacity: 0.7;
+        }
+        to {
+          transform: translateY(-110vh) translateX(-30px);
+          opacity: 0;
+        }
+      }
+      .bar {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        display: flex;
+        gap: 8px;
+        justify-content: flex-end;
+        padding: 12px 0;
+      }
+      .bar button {
+        font: inherit;
+        font-size: 0.85rem;
+        color: var(--deep);
+        background: rgba(255, 248, 238, 0.9);
+        border: 1px solid var(--rose);
+        border-radius: 20px;
+        padding: 7px 14px;
+        cursor: pointer;
+        transition: 0.2s;
+      }
+      .bar button:hover {
+        background: #fff;
+        transform: translateY(-1px);
+      }
+      .bar button[aria-pressed="true"] {
+        background: var(--dust);
+        color: #fff;
+        border-color: var(--dust);
+      }
+      header {
+        position: relative;
+        z-index: 2;
+        text-align: center;
+        max-width: 720px;
+        margin: 10px auto 26px;
+      }
+      h1 {
+        font-size: clamp(1.7rem, 5vw, 2.8rem);
+        font-style: italic;
+        font-weight: 400;
+        line-height: 1.2;
+        color: var(--deep);
+      }
+      .sub {
+        margin-top: 12px;
+        font-size: 1.05rem;
+        opacity: 0.85;
+      }
+      .orn {
+        color: var(--gold);
+        letter-spacing: 0.6em;
+        margin-top: 14px;
+      }
+      #count {
+        margin-top: 18px;
+        font-size: 0.98rem;
+      }
+      .prog {
+        max-width: 320px;
+        height: 6px;
+        margin: 10px auto 0;
+        background: #f1d6da;
+        border-radius: 6px;
+        overflow: hidden;
+      }
+      .prog i {
+        display: block;
+        height: 100%;
+        width: 0;
+        background: linear-gradient(90deg, var(--rose), var(--gold));
+        transition: width 0.8s;
+      }
+      #ptxt {
+        font-size: 0.85rem;
+        margin-top: 6px;
+        opacity: 0.75;
+      }
+      main {
+        position: relative;
+        z-index: 2;
+        max-width: 980px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        gap: 22px 18px;
+      }
+      .slot {
+        position: relative;
+        border: 0;
+        background: none;
+        font: inherit;
+        padding: 0;
+        cursor: pointer;
+        perspective: 600px;
+        text-align: left;
+      }
+      .slot.big {
+        grid-column: 1/-1;
+        justify-self: center;
+        width: min(100%, 400px);
+        margin-top: 14px;
+      }
+      .env {
+        position: relative;
+        aspect-ratio: 3/2;
+        width: 100%;
+        font-size: 16px;
+        transition: transform 0.35s;
+        filter: drop-shadow(0 6px 8px rgba(120, 60, 70, 0.2));
+      }
+      .slot:hover .env,
+      .slot:focus-visible .env {
+        transform: translateY(-6px) rotate(-1deg);
+      }
+      .slot:focus-visible {
+        outline: 2px solid var(--gold);
+        outline-offset: 6px;
+        border-radius: 6px;
+      }
+      .env .back,
+      .env .front,
+      .env .flap,
+      .env .peek {
+        position: absolute;
+        inset: 0;
+        border-radius: 4px;
+      }
+      .env .back {
+        background: var(--c1);
+      }
+      .env .front {
+        background: linear-gradient(160deg, var(--c2), var(--c1));
+        clip-path: polygon(0 0, 50% 56%, 100% 0, 100% 100%, 0 100%);
+        z-index: 3;
+        border-radius: 4px;
+      }
+      .env .flap {
+        background: linear-gradient(var(--c3), var(--c2));
+        clip-path: polygon(0 0, 100% 0, 50% 62%);
+        transform-origin: top;
+        z-index: 5;
+        transition:
+          transform 0.7s,
+          z-index 0s 0.35s;
+        backface-visibility: visible;
+      }
+      .slot:hover .flap {
+        transform: rotateX(22deg);
+      }
+      .env .peek {
+        inset: 9% 7% 7% 7%;
+        background: var(--cream);
+        z-index: 2;
+        transition: transform 1s;
+        box-shadow: 0 0 0 1px #ecd9c8 inset;
+        display: grid;
+        place-items: center;
+        font-family: var(--hand);
+        color: var(--dust);
+        font-size: 1.2em;
+      }
+      .env.open .flap {
+        transform: rotateX(180deg);
+        z-index: 1;
+      }
+      .env.rise .peek {
+        transform: translateY(-62%);
+      }
+      .seal {
+        position: absolute;
+        left: 50%;
+        top: 56%;
+        width: 22%;
+        aspect-ratio: 1;
+        translate: -50% -50%;
+        border-radius: 50%;
+        z-index: 6;
+        display: grid;
+        place-items: center;
+        background: radial-gradient(
+          circle at 35% 30%,
+          #e5a3af,
+          var(--dust) 60%,
+          var(--deep)
+        );
+        color: #fff;
+        font-size: 1.05em;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.25);
+        transition: opacity 0.3s;
+      }
+      .env.open .seal {
+        opacity: 0;
+      }
+      .num {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 9%;
+        text-align: center;
+        z-index: 4;
+        font-size: 1.5em;
+        font-style: italic;
+        color: var(--deep);
+      }
+      .deco {
+        position: absolute;
+        right: 8%;
+        bottom: 10%;
+        z-index: 4;
+        color: var(--gold);
+        font-size: 0.95em;
+      }
+      .tick {
+        position: absolute;
+        left: 8%;
+        top: 10%;
+        z-index: 6;
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        background: #fff;
+        color: var(--dust);
+        font-size: 12px;
+        display: none;
+        place-items: center;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+      }
+      .slot.done .tick {
+        display: grid;
+      }
+
+      /* Sobres aún bloqueados por fecha */
+      .slot.locked .env {
+        opacity: 0.62;
+        filter: drop-shadow(0 3px 5px rgba(120, 60, 70, 0.12)) grayscale(0.25);
+      }
+      .slot.locked:hover .env {
+        transform: translateY(-2px);
+      }
+      .slot.locked:hover .flap {
+        transform: none;
+      }
+      .slot.locked .seal {
+        font-size: 0.85em;
+        background: radial-gradient(
+          circle at 35% 30%,
+          #d9b8bf,
+          var(--dust) 70%,
+          #7d535d
+        );
+      }
+      .slot.locked .num {
+        opacity: 0.75;
+      }
+      @keyframes shake {
+        0%,
+        100% {
+          transform: translateX(0);
+        }
+        25% {
+          transform: translateX(-5px);
+        }
+        75% {
+          transform: translateX(5px);
+        }
+      }
+      .slot.shake .env {
+        animation: shake 0.28s ease;
+      }
+
+      .slot.big .env {
+        font-size: 22px;
+      }
+      .slot.big .seal {
+        width: 26%;
+        background: radial-gradient(
+          circle at 35% 30%,
+          #f7e29a,
+          var(--gold) 60%,
+          #8d6d1f
+        );
+        font-size: 1.6em;
+        animation: glow 2.6s infinite;
+      }
+      .slot.big.locked .seal {
+        animation: none;
+        font-size: 1.15em;
+      }
+      @keyframes glow {
+        50% {
+          box-shadow: 0 0 18px 6px rgba(231, 196, 100, 0.6);
+        }
+      }
+      .slot.big .num {
+        font-size: 1.2em;
+        bottom: 6%;
+      }
+      .v0 {
+        --c1: #f3c9d0;
+        --c2: #f8dce0;
+        --c3: #fbe8ea;
+      }
+      .v1 {
+        --c1: #efd6c5;
+        --c2: #f7e6d8;
+        --c3: #fbf0e6;
+      }
+      .v2 {
+        --c1: #e7b8c4;
+        --c2: #f1ccd5;
+        --c3: #f7dde3;
+      }
+      .v3 {
+        --c1: #f5d9d2;
+        --c2: #fbe8e3;
+        --c3: #fff3ef;
+      }
+      .v4 {
+        --c1: #dcb5bd;
+        --c2: #eac9cf;
+        --c3: #f4dadd;
+      }
+      .vg {
+        --c1: #f2dfae;
+        --c2: #f8ebc7;
+        --c3: #fdf4dc;
+      }
+      #ov {
+        position: fixed;
+        inset: 0;
+        z-index: 50;
+        display: none;
+        place-items: center;
+        background: rgba(90, 45, 55, 0.55);
+        backdrop-filter: blur(4px);
+        padding: 14px;
+      }
+      #ov.on {
+        display: grid;
+        animation: fade 0.4s;
+      }
+      @keyframes fade {
+        from {
+          opacity: 0;
+        }
+      }
+      #stage {
+        width: min(86vw, 400px);
+        transition:
+          opacity 0.5s,
+          transform 0.6s;
+      }
+      #stage .env {
+        font-size: 21px;
+      }
+      #stage.gone {
+        opacity: 0;
+        transform: scale(0.8) translateY(40px);
+        pointer-events: none;
+        position: absolute;
+      }
+      #letter {
+        display: none;
+        position: relative;
+        width: min(94vw, 560px);
+        max-height: 90vh;
+        overflow: auto;
+        background: var(--cream);
+        padding: 34px 30px 26px;
+        border-radius: 6px;
+        background-image: repeating-linear-gradient(
+          transparent 0 33px,
+          rgba(201, 123, 140, 0.13) 33px 34px
+        );
+        box-shadow:
+          0 0 0 1px #ecd9c8,
+          0 0 0 8px var(--cream),
+          0 0 0 9px #e9cfd2,
+          0 24px 60px rgba(60, 20, 30, 0.4);
+      }
+      #letter.show {
+        display: block;
+        animation: unfold 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+      }
+      @keyframes unfold {
+        from {
+          opacity: 0;
+          transform: translateY(60px) scale(0.7) rotateX(50deg);
+        }
+      }
+      #letter.xmas {
+        background-color: #fffaf0;
+        box-shadow:
+          0 0 0 1px var(--gold),
+          0 0 0 8px #fffaf0,
+          0 0 0 9px var(--gold),
+          0 0 50px rgba(231, 196, 100, 0.5),
+          0 24px 60px rgba(60, 20, 30, 0.4);
+      }
+      #letter .d {
+        font-size: 0.85rem;
+        color: var(--dust);
+        font-style: italic;
+      }
+      #letter h2 {
+        font-weight: 400;
+        font-style: italic;
+        font-size: 1.5rem;
+        color: var(--deep);
+        margin: 4px 0 14px;
+      }
+      #letter .t p {
+        font-family: var(--hand);
+        font-size: 1.2rem;
+        line-height: 34px;
+        margin-bottom: 0;
+        text-indent: 1.2em;
+      }
+      #letter .t p.f {
+        margin-top: 14px;
+        font-size: 1.3rem;
+        color: var(--deep);
+        text-indent: 0;
+      }
+      #letter .sg {
+        font-family: var(--hand);
+        font-size: 1.25rem;
+        text-align: right;
+        margin-top: 10px;
+        color: var(--deep);
+      }
+      #x {
+        display: block;
+        margin: 18px auto 0;
+        font: inherit;
+        background: var(--dust);
+        color: #fff;
+        border: 0;
+        border-radius: 22px;
+        padding: 9px 26px;
+        cursor: pointer;
+        transition: 0.2s;
+      }
+      #x:hover {
+        background: var(--deep);
+      }
+
+      /* Aviso suave cuando se intenta abrir un sobre futuro */
+      #toast {
+        position: fixed;
+        left: 50%;
+        bottom: 22px;
+        translate: -50% 20px;
+        z-index: 60;
+        background: var(--deep);
+        color: var(--cream);
+        padding: 10px 18px;
+        border-radius: 22px;
+        font-size: 0.9rem;
+        opacity: 0;
+        pointer-events: none;
+        transition: 0.3s;
+        box-shadow: 0 8px 24px rgba(60, 20, 30, 0.3);
+        max-width: 90vw;
+        text-align: center;
+      }
+      #toast.on {
+        opacity: 1;
+        translate: -50% 0;
+      }
+
+      footer {
+        text-align: center;
+        margin-top: 50px;
+        font-size: 0.85rem;
+        opacity: 0.6;
+        position: relative;
+        z-index: 2;
+      }
+      @media (max-width: 520px) {
+        main {
+          grid-template-columns: repeat(2, 1fr);
+          gap: 22px 14px;
+        }
+        #letter {
+          padding: 26px 20px 20px;
+        }
+        #letter .t p {
+          font-size: 1.1rem;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          animation-duration: 0.01s !important;
+          transition-duration: 0.01s !important;
+        }
+        .p {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="fx"></div>
+    <div class="bar">
+      <button id="bMusic" aria-pressed="false">♪ Música</button>
+      <button id="bSfx" aria-pressed="true">🔔 Sonidos</button>
+    </div>
+    <header>
+      <h1>25 días, 25 razones para recordarte cuánto te quiero.</h1>
+      <p class="sub">
+        Cada día se desbloquea un sobre nuevo. Abre el que corresponda a hoy y
+        descubre lo que tengo guardado para ti.
+      </p>
+      <div class="orn">✦ ♥ ✦</div>
+      <p id="count"></p>
+      <div class="prog"><i id="pbar"></i></div>
+      <p id="ptxt"></p>
+    </header>
+    <main id="grid"></main>
+    <footer>Hecho con mucho cariño, para ti.</footer>
+
+    <div id="ov" role="dialog" aria-modal="true" aria-label="Carta">
+      <div id="stage"></div>
+      <article id="letter">
+        <div class="d" id="ld"></div>
+        <h2 id="lt"></h2>
+        <div class="t" id="lb"></div>
+        <div class="sg" id="ls"></div>
+        <button id="x">Cerrar carta</button>
+      </article>
+    </div>
+    <div id="toast" role="status" aria-live="polite"></div>
+
+    <script>
+      /* ====== PERSONALIZA AQUÍ ====== */
+      const PARA = "Darlin",
+        DE = "Mireya";
+
+      /* Cada carta: [título, texto]. Los párrafos se separan con | */
+      const CARTAS = [
+        [
+          "Una pequeña sorpresa para empezar",
+          "Amoooor hoy inicia diciembreee y también es el día que nos hicimos novios <3. Te voy a estar enviando cartitas durante los 25 días diciendote lo que mi corazoncito siente :3.|Solo quiero que durante los 25 días saques algunas sonrisas de esas hermosas que tienes mientras lees mis cartitas, te amo.",
+        ],
+        [
+          "Lo bonito que fue conocerte",
+          "No me puedo imaginar como hubiera sido mi vida si no te hubiera llegado a conocer, te volviste y eres un pilar fundamental en mi vida mi amor <3.|Contigo descubrí lo bonito que es el amor y que una persona que amas puede traerte una felicidad inmensa a tu vida, siempre estaré agradecido de haberte encontrado mi amor, te amo <3.",
+        ],
+        [
+          "Las pequeñas cosas que me gustan de ti",
+          "Todoooo me encanta de tí mi amooor, tu forma en la que eres, tu hermosa voz, tu linda carita todooo eres simplemente perfecta mi bebé <3.|Me enamoro cada día más y más de tí cariño, aunque no lo notes tu hermosa personalidad me trae completamente loquito mi amor <3.",
+        ],
+        [
+          "Un recuerdo especial",
+          "Recuerdasss amoooor cuando veiamos peliiis como Sherk o cuando jugabamos mapitas? Esos lindos momentos siempre permanecerán conmigo :3.|No podría describirte lo feliz que fui en esos momentos, ya que compartir cualquier momento contigo lo hace muy especial. Yo disfruto mucho de tu hermosa compañía, mi amor <3.",
+        ],
+        [
+          "Las razones por las que eres importante",
+          "Eres muy importante para mí amorcitooo, eres el motivo por el que trato de dar lo mejor de mí y ser una mejor personaaa :3 además que contigo siento que estoy en mi lugar seguro <3.|Contigo todo el ambiente se vuelve en paz y me haces sentir una tranquilidad increíble, eres y siempre serás el amor de mi vida <3.",
+        ],
+        [
+          "Una carta para hacerte sonreír",
+          "Amooor no sé que podría hacer para sacarte una sonrisa jajaj a ver te cuento un chisteee como maldice un pollito a otro pollito? como? diciendo caldito seas jajaja.|Espero que mi chiste te haya hecho sacar una sonrisita amor o quiza estarás pensando que soy un especial jajaj pero así especial me amas mucho y eso lo valoro ya que me amas tal como soy mi amor <3.",
+        ],
+        [
+          "Lo mucho que disfruto tu compañía",
+          "Amorcito míooo sabes lo mucho que disfruto de tu compañía corazón :3 amo pasar tiempito contigo así sea para hacer cualquier cosa tu compañía lo hace mil veces mejor <3.|Contigo cualquier simple plan se vuelve en algo grandioso, al estar contigo me siento como estar en el paraíso, estar contigo es estar en mi lugar seguro bebé <3.",
+        ],
+        [
+          "Una promesa sincera",
+          "Yooo te prometo que te amaré por toda mi vida, yo solo quiero que seas tú tú tú y nadie más mi amor. Yo te escogí para ser el amor de mi vida :3.|A pesar que a veces pueda haber algunos malentendidos mi corazón y mi amor siempre te permanecerán, te lo prometo desde el fondo de mi corazoncito mi amor <3.",
+        ],
+        [
+          "Lo que admiro de ti",
+          "Tantas cosas que admiro de tí mi amooor, eres una persona tan valiente y fuerte, siempre buscas hacer el bien y eso dice mucho sobre lo buena chica que eres mi amor :3.|Es increíble ver como sigues y luchas por cumplir todos los objetivos que tienes amor, sinceramente espero que los puedas cumplir todos y yo estaré acompañandote en el camino hasta que lo logres <3.",
+        ],
+        [
+          "Un mensaje para un día difícil",
+          "Si a veces las cosas se vuelven un poco más complicadas o difíciles, quiero que recuerdes que no tienes que poder con todo tú sola mi bebé.|Sabes que puedes contar conmigo para todo lo que necesites mi amor, a pesar de que a veces no te guste o prefieras guardarlo todo recuerda que somos un equipo y mientras esté con vida tendrás a alguien que te apoyará, siempre tendrás mi amor incondicional <3.",
+        ],
+        [
+          "Cómo haces especiales los días comunes",
+          "Un día cualquiera, me llega un mensajito tuyo y ya alegraste mi día, eso es lo fabuloso que tienes tú mi amor, puedes alegrarme el día con cualquier cosita tuya <3.|Tienes ese don de convertir lo común en algo especial y hacerme demasiado feliz. No me caben las palabras para explicarte lo feliz que soy contigo, te agradezco por traer felicidad a mi vida mi amor <3.",
+        ],
+        [
+          "Un recuerdo que quisiera repetir",
+          "Si pudiera elegir un día para vivirlo otra vez, escogería tal vez los días que jugabamos mapitas o cuando pasamos tiempito juntos viendo peliculas :3.|Entre tantos momentos esos los guardo con mucho aprecio ya que disfruté mucho estar jugando o viendo pelis contigo <3. Literal hacer cualquier cosita contigo es algo muy especial mi amor, yo disfruto hacer de todo contigo <3.",
+        ],
+        [
+          "Las cosas que todavía quiero vivir contigo",
+          "Tantas cosas por vivir juntos mi amor :3 tú sabes todo lo que quiero llegar a realizar contigo bebé siempre te lo dije y te lo diré <3.|Quiero poder casarme contigo mi amorcito hermoso, viajar juntos felices a diferentes lugares que no conozcamos y finalmente, poder tener una familia juntos mi amor <3 una niñita con tus ojitos sería lo mejoooor del mundooo :3.",
+        ],
+        [
+          "Una carta llena de gratitud",
+          "Gracias por tu paciencia cuando a veces puedo hacerte renegar amorcitooo mioo :3 sabes que a veces soy especial jajaj pero este especial te ama con todo su corazón <3.|Gracias por decidir compartir tu vida conmigo mi amor, valoro mucho tu compañía y siempre estaré agradecido por tenerte junto a mi lado mi amor, te amo mucho <3.",
+        ],
+        [
+          "Lo que significa tenerte en mi vida",
+          "Tenerte conmigo significa tranquilidad mi amor. Significa tener a alguien especial a quien pueda contarle lo bueno y lo malo, y saber que va a importarle y siempre me apoyará <3.|Significa que no estoy solo en esto. Y eso, créeme, lo cambia todo. Porque yo estaba tranquilo con mi soledad, hasta que llegaste tú y me dí cuenta de lo hermoso que es estar acompañado <3.",
+        ],
+        [
+          "Para recordarte cuánto te quiero",
+          "Te lo digo directamente mi preciosaaa te quieroooo te amooo te adorooo y me encantas mi amor <3. Te amo cuando todo va bien y cuando no tanto, te amo tanto en los días buenos como en los días malos <3.|Si algún día llegas a dudar de cuanto te amo y te adoro, vuelve a esta carta y recordarás que mis sentimientos hacia tí nunca desaparecerán mi bebé <3.",
+        ],
+        [
+          "Una pequeña confesión de amor",
+          "Confieso que a veces releo nuestras conversaciones y sonrío solo jajaja me gusta leer todas las cosas bonitas que me dices o que encuentro en nuesto chat amor <3. Confieso que pienso en ti más de lo que te digo y más de lo que te imaginas jajja vives en mi cabecita <3.|Y confieso que me asusta un poquito el hecho de que estemos peleados o tengamos problemas, pero sé que siempre podremos solucionarlos juntos mi amor <3.",
+        ],
+        [
+          "Un deseo para nuestro futuro",
+          "Deseo que sigamos eligiéndonos a nosotros cada día mi amor, que crezcamos juntos, que nos apoyemos como equipo y que nunca nos falte la paciencia ni las ganas de estar juntos mi amor <3.|Deseo un futuro donde podamos estar felices juntos mi amor, con nuestras locuras pero juntos y que nunca falte el amor y el cariño. Con eso me alcanza para ser feliz por toda la vida <3.",
+        ],
+        [
+          "Los abrazos y la tranquilidad",
+          "A pesar de que todavía no podamos darnos un abrazo por la distancia, siento que el día que lo hagamos me transmitirás una paz inmensa mi amor <3. Tus abrazos son lo que más anhelo y voy a esperar lo que haga falta <3.|Sé que algún día estaremos juntos y podremos darnos todos los abracitos que queramos bebé, ese momento sé que llegará nás pronto que tarde mi amor <3.",
+        ],
+        [
+          "Lo especial que eres para mí",
+          "Amoooor tú sabes lo especial que eres para mí bebé :3 eres una parte fundamental en mi vida ya que siempre me motivas a seguir adelante, eres el motor de mi vida <3.|Me haces sentir muy feliz, muy tranquilo, muy consentido y muy amado <3. Para mí eres la definición de felicidad, quiero tenerte siempre conmigo mi amor y estar juntos los dos <3.",
+        ],
+        [
+          "Un mensaje lleno de ilusión",
+          "Faltan pocos días para Navidad amoooorr y me emociona tanto como cuando era niño :3. Pero esta vez la ilusión tiene tu nombre bebé <3. Me imagino como hubiera sido pasar una navidad juntos mi amor pero por ahora todavía no se puede :'3.|Sin embargo, estoy seguro que algún día estaremos juntos y podremos pasar la navidad juntitos mi amor, solo es cuestión de ser pacientes y poder disfrutar más adelante <3.",
+        ],
+        [
+          "Todo lo que agradezco de nuestra historia",
+          "Agradezco los comienzos nerviosos como cuando me costaba hablar porque sentía penita amoorr jajajj, las conversaciones largas hasta el amanecer o incluso hasta más tarde amooor <3 y hasta los malentendidos que aprendimos a resolver ya que eso demuestra que somos una pareja muy unida que será difícil de romper <3.|Cada capítulo nos trajo hasta aquí, y no cambiaría ninguno por nada. Nuestra historia me gusta tal cual es y espero que la sigamos escribiendo <3.",
+        ],
+        [
+          "Para recordarte que eres amada",
+          "Hay días en que uno olvida cuánto lo quieren o cuanto lo aman. Por si algún día llegas a sentirte bajoneada quiero recordarte que eres amada, sinceramente y de verdad <3.|Por mí, por quienes te rodean, por tu familia y por la vida que tocas con tu forma de ser, ya que tienes una personalidad única que hace feliz a cualquier persona. Nunca lo dudes mi amor <3. Pero sobretodo YO te amo mucho mi preciosa <3.",
+        ],
+        [
+          "Una carta para Nochebuena",
+          "Mañana es Navidad amoooor, y esta noche solo quiero agradecerte mi bebé. Por este año hermoso junto a tí, por tu cariño sincero y por tu compañía durante todo este tiempo junto a tí, gracias por hacerme sentir acompañado bebé <3.|Que esta Nochebuena te encuentre en paz, con el corazón lleno y sabiendo que alguien te ama muchísimo y te amará durante toda su vida <3.",
+        ],
+        [
+          "Feliz Navidad",
+          "Llegamos al último sobre mi amooor que emoción! :3. Veinticinco cartas durante este mesesito para poder decirte, de mil maneras, algo muy simple: gracias por haber llegado y existir en mi vida <3.|Gracias por tu amor, por tu paciencia, por cada risa y por cada tiempito que me brindaste amor mío. Si este año aprendí algo, es que el amor se nota en lo pequeño y en lo constante, y tú me lo muestras todos los días.|Mi deseo de Navidad es sencillo: seguir a tu lado, cuidarte y que nunca te falten motivos para sonreír. Mi único objetivo es lograr hacerte la mujer más feliz del mundo corazón <3.|Este calendario termina aquí, pero todavía me quedan muchísimas cosas bonitas por decirte. Feliz Navidad, mi amor, te amo y te amaré siempre con todo mi corazón <3.",
+        ],
+      ];
+
+      /* ====== FECHA Y DESBLOQUEO ====== */
+      // Devuelve hasta qué número de sobre (0 a 25) está permitido abrir hoy según la fecha del dispositivo.
+      // Si quieres probar el código antes del 1 de diciembre, puedes forzar una fecha temporalmente,
+      // por ejemplo: const hoy = new Date(2026, 11, 5); // 5 de diciembre de 2026 (mes 11 = diciembre)
+      function getMaxDiaDisponible() {
+        const hoy = new Date();
+        const mes = hoy.getMonth(); // 0 = enero ... 11 = diciembre
+        const dia = hoy.getDate(); // 1 a 31
+        if (mes < 11) return 0; // Antes de diciembre: ninguno abierto aún
+        if (mes === 11) return Math.min(dia, 25); // En diciembre: del 1 al 25
+        return 25; // Meses posteriores: todos habilitados
+      }
+
+      let toastTimer;
+      function showToast(msg) {
+        const t = $("#toast");
+        t.textContent = msg;
+        t.classList.add("on");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => t.classList.remove("on"), 2800);
+      }
+
+      /* ====== ESTADO ====== */
+      const $ = (s) => document.querySelector(s);
+      const store = {
+        get(k, d) {
+          try {
+            const v = localStorage.getItem(k);
+            return v ? JSON.parse(v) : d;
+          } catch (e) {
+            return d;
+          }
+        },
+        set(k, v) {
+          try {
+            localStorage.setItem(k, JSON.stringify(v));
+          } catch (e) {}
+        },
+      };
+      let opened = new Set(store.get("adv_open", []));
+      let sfxOn = store.get("adv_sfx", true);
+      let musicOn = false;
+      const DECO = ["♥", "★", "❀", "❄", "✦"];
+      const reduce = matchMedia("(prefers-reduced-motion:reduce)").matches;
+
+      function envHTML(n, peekText, locked) {
+        const big = n === 25;
+        const sealIcon = locked ? "🔒" : big ? "♥" : DECO[(n + 2) % 5];
+        return `<div class="env ${big ? "vg" : "v" + (n % 5)}"><div class="back"></div><div class="peek">${peekText || ""}</div><div class="front"></div><div class="flap"></div>
+  <div class="seal">${sealIcon}</div><div class="num">${n}</div>${big ? "" : `<div class="deco">${DECO[n % 5]}</div>`}<div class="tick">✓</div></div>`;
+      }
+
+      function render() {
+        const g = $("#grid");
+        g.innerHTML = "";
+        const maxDia = getMaxDiaDisponible();
+
+        for (let n = 1; n <= 25; n++) {
+          const locked = n > maxDia;
+          const b = document.createElement("button");
+          b.className =
+            "slot" +
+            (n === 25 ? " big" : "") +
+            (opened.has(n) ? " done" : "") +
+            (locked ? " locked" : "");
+          b.setAttribute(
+            "aria-label",
+            locked
+              ? `Sobre del ${n} de diciembre, bloqueado hasta ese día`
+              : `Sobre del ${n} de diciembre`,
+          );
+          b.setAttribute("aria-disabled", locked ? "true" : "false");
+          b.innerHTML = envHTML(n, "", locked);
+          b.onclick = () => {
+            if (locked) {
+              b.classList.remove("shake");
+              void b.offsetWidth;
+              b.classList.add("shake");
+              showToast(`Este sobre se abre el ${n} de diciembre ✨`);
+              return;
+            }
+            openLetter(n);
+          };
+          g.appendChild(b);
+        }
+
+        if (maxDia === 0) {
+          $("#count").textContent =
+            "El calendario empieza el 1 de diciembre. ¡Muy pronto podrás abrir el primer sobre!";
+        } else if (maxDia < 25) {
+          $("#count").textContent =
+            `Hoy es ${maxDia} de diciembre: ya puedes abrir hasta el sobre número ${maxDia}.`;
+        } else {
+          $("#count").textContent =
+            "¡Ya llegó Navidad! Todos los sobres están disponibles para ti.";
+        }
+        $("#pbar").style.width = (opened.size / 25) * 100 + "%";
+        $("#ptxt").textContent = `Has abierto ${opened.size} de 25 cartas`;
+      }
+
+      /* ====== APERTURA ====== */
+      let timers = [];
+      function openLetter(n) {
+        if (n > getMaxDiaDisponible()) return;
+        sfx();
+        const [t, txt] = CARTAS[n - 1];
+        const st = $("#stage"),
+          L = $("#letter"),
+          ov = $("#ov");
+        st.className = "";
+        L.className = "";
+        st.innerHTML = envHTML(n, "♥", false);
+        ov.classList.add("on");
+        $("#ld").textContent = `${n} de diciembre`;
+        $("#lt").textContent = t;
+        const lb = $("#lb");
+        lb.innerHTML = "";
+        txt.split("|").forEach((p, i, a) => {
+          const e = document.createElement("p");
+          e.textContent = p;
+          if (n === 25 && i === a.length - 1) e.className = "f";
+          lb.appendChild(e);
+        });
+        $("#ls").textContent =
+          n === 25 ? `Siempre tuya, ${DE}` : `Para ${PARA}, con cariño · ${DE}`;
+        const env = st.firstChild,
+          k = reduce ? 0.1 : 1;
+        timers.forEach(clearTimeout);
+        timers = [
+          setTimeout(() => env.classList.add("open"), 250 * k),
+          setTimeout(() => {
+            env.classList.add("rise");
+            chime();
+          }, 900 * k),
+          setTimeout(() => {
+            st.classList.add("gone");
+            L.className = "show" + (n === 25 ? " xmas" : "");
+            burst(n === 25 ? 26 : 10);
+          }, 2000 * k),
+        ];
+        opened.add(n);
+        store.set("adv_open", [...opened]);
+      }
+      function closeLetter() {
+        timers.forEach(clearTimeout);
+        $("#ov").classList.remove("on");
+        $("#letter").className = "";
+        render();
+      }
+      $("#x").onclick = closeLetter;
+      $("#ov").addEventListener("click", (e) => {
+        if (e.target.id === "ov") closeLetter();
+      });
+      addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeLetter();
+      });
+
+      /* ====== PARTÍCULAS ====== */
+      function particle(ch, up, col) {
+        if (reduce) return;
+        const p = document.createElement("span");
+        p.className = "p" + (up ? " up" : "");
+        p.textContent = ch;
+        p.style.left = Math.random() * 100 + "vw";
+        p.style.fontSize = 10 + Math.random() * 16 + "px";
+        p.style.color = col;
+        p.style.animationDuration = 7 + Math.random() * 7 + "s";
+        $("#fx").appendChild(p);
+        setTimeout(() => p.remove(), 15000);
+      }
+      setInterval(() => {
+        if (!document.hidden) {
+          particle("♥", true, "#e9aeb9");
+        }
+      }, 1500);
+      setInterval(() => {
+        if (!document.hidden) {
+          particle(
+            Math.random() < 0.5 ? "❄" : "✦",
+            false,
+            Math.random() < 0.5 ? "#fff" : "#c9a24b",
+          );
+        }
+      }, 900);
+      function burst(n) {
+        for (let i = 0; i < n; i++)
+          setTimeout(
+            () =>
+              particle(i % 3 ? "♥" : "✦", true, i % 3 ? "#e9aeb9" : "#c9a24b"),
+            i * 90,
+          );
+      }
+
+      /* ====== AUDIO (sintetizado, sin archivos externos) ====== */
+      let ac, master;
+      function ctx() {
+        if (!ac) {
+          const A = window.AudioContext || window.webkitAudioContext;
+          if (!A) return null;
+          ac = new A();
+          master = ac.createGain();
+          master.gain.value = 0.9;
+          master.connect(ac.destination);
+        }
+        if (ac.state === "suspended") ac.resume();
+        return ac;
+      }
+      function note(f, d, v, type, when) {
+        const a = ctx();
+        if (!a) return;
+        const t = a.currentTime + (when || 0),
+          o = a.createOscillator(),
+          g = a.createGain();
+        o.type = type || "triangle";
+        o.frequency.value = f;
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.exponentialRampToValueAtTime(v, t + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+        o.connect(g);
+        g.connect(master);
+        o.start(t);
+        o.stop(t + d + 0.05);
+      }
+      function sfx() {
+        if (!sfxOn) return;
+        const a = ctx();
+        if (!a) return;
+        const len = a.sampleRate * 0.35,
+          buf = a.createBuffer(1, len, a.sampleRate),
+          d = buf.getChannelData(0);
+        for (let i = 0; i < len; i++)
+          d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2);
+        const s = a.createBufferSource(),
+          f = a.createBiquadFilter(),
+          g = a.createGain();
+        s.buffer = buf;
+        f.type = "bandpass";
+        f.frequency.value = 2400;
+        g.gain.value = 0.12;
+        s.connect(f);
+        f.connect(g);
+        g.connect(master);
+        s.start();
+      }
+      function chime() {
+        if (!sfxOn) return;
+        [880, 1108.7, 1318.5].forEach((f, i) =>
+          note(f, 1.2, 0.07, "sine", i * 0.14),
+        );
+      }
+      const CH = [
+          [261.6, 329.6, 392, 523.3],
+          [220, 261.6, 329.6, 440],
+          [174.6, 220, 261.6, 349.2],
+          [196, 246.9, 293.7, 392],
+        ],
+        PAT = [0, 1, 2, 3, 2, 1, 2, 3];
+      let step = 0,
+        mt;
+      function music() {
+        if (!musicOn) return;
+        const c = CH[(step >> 3) % 4];
+        note(c[PAT[step % 8]], 1.4, 0.045);
+        if (step % 8 === 0) note(c[0] / 2, 3, 0.05, "sine");
+        step++;
+        mt = setTimeout(music, 430);
+      }
+
+      $("#bMusic").onclick = (e) => {
+        musicOn = !musicOn;
+        e.currentTarget.setAttribute("aria-pressed", musicOn);
+        clearTimeout(mt);
+        if (musicOn) {
+          ctx();
+          music();
+        }
+      };
+      $("#bSfx").onclick = (e) => {
+        sfxOn = !sfxOn;
+        e.currentTarget.setAttribute("aria-pressed", sfxOn);
+        store.set("adv_sfx", sfxOn);
+      };
+      $("#bSfx").setAttribute("aria-pressed", sfxOn);
+
+      render();
+    </script>
+  </body>
+</html>
